@@ -1,0 +1,62 @@
+
+# Lista de comandos para instalar y configurar el proyecto 'vet-clinic' en Ubuntu
+
+# 1. Actualizar el sistema
+sudo apt update && sudo apt upgrade -y
+
+# 2. Instalar herramientas básicas
+sudo apt install curl git nano net-tools -y
+
+# 3. Instalar Node.js (versión LTS recomendada) y npm
+curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+sudo apt install -y nodejs
+
+# 4. Verificar instalación
+node -v
+npm -v
+
+# 5. Instalar MySQL Server
+sudo apt install mysql-server -y
+
+# 6. Iniciar y habilitar el servicio MySQL
+sudo systemctl start mysql
+sudo systemctl enable mysql
+
+# 7. Crear base de datos y usuario en MySQL
+sudo mysql -u root
+
+# Dentro del prompt de MySQL ejecutar:
+# -----------------------------------
+# CREATE DATABASE patitas_db;
+# CREATE USER 'alumno'@'localhost' IDENTIFIED BY 'alumnoipm';
+# GRANT ALL PRIVILEGES ON patitas_db.* TO 'alumno'@'localhost';
+# FLUSH PRIVILEGES;
+# USE patitas_db;
+# CREATE TABLE contactos (
+#   id INT AUTO_INCREMENT PRIMARY KEY,
+#   nombre VARCHAR(100),
+#   correo VARCHAR(100),
+#   mensaje TEXT,
+#   newsletter BOOLEAN
+# );
+# EXIT;
+# -----------------------------------
+
+# 8. Ir a la carpeta del proyecto
+cd /ruta/a/Web-Alt
+
+# 9. Instalar dependencias del proyecto
+npm install
+
+# 10. Ejecutar el servidor
+node servidor.js
+
+# (opcional) Ejecutar con nodemon para recarga automática
+sudo npm install -g nodemon
+nodemon servidor.js
+
+# 11. Exportar la base de datos (dump)
+mysqldump -u alumno -p patitas_db > backup_patitas.sql
+
+# 12. Importar el dump en otro entorno
+# mysql -u alumno -p patitas_db < backup_patitas.sql
